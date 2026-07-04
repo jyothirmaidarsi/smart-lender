@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Lender - Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <h1>Prediction Result</h1>
+
+        {% if approved is defined %}
+            <div class="result-box {{ 'approved' if approved else 'rejected' }}">
+                <div class="result-title">
+                    {{ '✅ Loan Approved' if approved else '❌ Loan Rejected' }}
+                </div>
+                <div class="confidence">Model confidence: {{ confidence }}%</div>
+            </div>
+        {% else %}
+            <div class="result-box rejected">
+                <div class="result-title">{{ result }}</div>
+                {% if detail %}<div class="confidence">{{ detail }}</div>{% endif %}
+            </div>
+        {% endif %}
+
+        <div class="submit-row">
+            <a class="btn" href="{{ url_for('predict_form') }}">Check Another Applicant</a>
+        </div>
+    </div>
+</body>
+</html>

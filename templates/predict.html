@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Lender - Applicant Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <h1>Applicant Details</h1>
+        <p class="subtitle">Fill in the applicant's information to check loan eligibility.</p>
+
+        <form action="{{ url_for('submit') }}" method="POST">
+            <div class="grid-2">
+                <div>
+                    <label>Gender</label>
+                    <select name="Gender" required>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Married</label>
+                    <select name="Married" required>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label>Dependents</label>
+                    <select name="Dependents" required>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3+">3+</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Education</label>
+                    <select name="Education" required>
+                        <option value="Graduate">Graduate</option>
+                        <option value="Not Graduate">Not Graduate</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label>Self Employed</label>
+                    <select name="Self_Employed" required>
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Property Area</label>
+                    <select name="Property_Area" required>
+                        <option value="Urban">Urban</option>
+                        <option value="Semiurban">Semiurban</option>
+                        <option value="Rural">Rural</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label>Applicant Income (monthly)</label>
+                    <input type="number" name="ApplicantIncome" min="0" step="1" required>
+                </div>
+                <div>
+                    <label>Coapplicant Income (monthly)</label>
+                    <input type="number" name="CoapplicantIncome" min="0" step="1" value="0" required>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label>Loan Amount (in thousands)</label>
+                    <input type="number" name="LoanAmount" min="1" step="1" required>
+                </div>
+                <div>
+                    <label>Loan Amount Term (days)</label>
+                    <input type="number" name="Loan_Amount_Term" min="1" step="1" value="360" required>
+                </div>
+            </div>
+
+            <label>Credit History</label>
+            <select name="Credit_History" required>
+                <option value="1">Good (meets guidelines)</option>
+                <option value="0">Poor / none</option>
+            </select>
+
+            <div class="submit-row">
+                <button class="btn" type="submit">Predict Eligibility</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

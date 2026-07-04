@@ -1,0 +1,99 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    padding: 40px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+
+h1 {
+    color: #1a2b4c;
+    margin-bottom: 12px;
+    font-size: 28px;
+}
+
+p.subtitle {
+    color: #555;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.btn {
+    display: inline-block;
+    background: #2c5364;
+    color: #fff;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.btn:hover { background: #1a2b4c; }
+
+form label {
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #1a2b4c;
+    font-size: 14px;
+}
+
+form input, form select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cfd8dc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+form input:focus, form select:focus {
+    outline: none;
+    border-color: #2c5364;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+}
+
+.submit-row { margin-top: 28px; }
+
+.result-box {
+    text-align: center;
+    padding: 30px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.approved { background: #e6f7ec; border: 2px solid #2e7d32; }
+.rejected { background: #fdecea; border: 2px solid #c62828; }
+
+.result-title { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+.approved .result-title { color: #2e7d32; }
+.rejected .result-title { color: #c62828; }
+
+.confidence { color: #555; font-size: 15px; margin-top: 6px; }
+
+.features {
+    margin-top: 20px;
+    padding-left: 18px;
+    color: #444;
+    line-height: 1.8;
+}

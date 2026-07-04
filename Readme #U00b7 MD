@@ -1,0 +1,55 @@
+# Smart Lender - Loan Eligibility Prediction
+
+## Project structure
+```
+smart_lender/
+├── train_model.py       # EDA + preprocessing + model training + saves rdf.pkl
+├── app.py                # Flask web app (loads rdf.pkl, serves predictions)
+├── requirements.txt
+├── templates/
+│   ├── home.html
+│   ├── predict.html
+│   └── submit.html
+├── static/
+│   └── style.css
+└── loan_data.csv          # <-- you add this (see below)
+```
+
+## Setup
+
+1. Create environment and install dependencies:
+   ```
+   pip install -r requirements.txt
+   ```
+
+2. Download the dataset and save it as `loan_data.csv` in this folder.
+   Source (614 rows, 13 columns — Gender, Married, Dependents, Education,
+   Self_Employed, ApplicantIncome, CoapplicantIncome, LoanAmount,
+   Loan_Amount_Term, Credit_History, Property_Area, Loan_Status):
+   - Kaggle: search "Loan Prediction Dataset" (ninzaami) or "loan-eligible-dataset" (vikasukani)
+   - GitHub (direct CSV): https://raw.githubusercontent.com/shrikant-temburwar/Loan-Prediction-Dataset/master/train_ctrUa4K.csv
+
+3. Train the models:
+   ```
+   python train_model.py
+   ```
+   This prints accuracy/confusion matrix/classification report for all four
+   models (Decision Tree, Random Forest, KNN, XGBoost), picks the best one
+   by test accuracy, and saves it — along with the scaler and encoders — to
+   `rdf.pkl`. EDA plots are saved to `eda_outputs/`.
+
+4. Run the web app:
+   ```
+   python app.py
+   ```
+   Open http://localhost:5000 in your browser.
+
+## Notes
+- `rdf.pkl` bundles the model, scaler, feature column order, and label
+  encoders together, so `app.py` can reproduce the exact preprocessing used
+  during training on every new form submission.
+- Income and loan amount are log-transformed during training to reduce
+  skew; `app.py` applies the same transform to user input before predicting.
+- To deploy on IBM Cloud, push this folder as a Cloud Foundry Python app or
+  containerize it with a simple Dockerfile (`FROM python:3.10-slim`, copy
+  files, `pip install -r requirements.txt`, `CMD ["python", "app.py"]`).

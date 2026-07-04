@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Lender - Loan Eligibility Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <h1>💳 Smart Lender</h1>
+        <p class="subtitle">
+            Smart Lender uses machine learning (Decision Tree, Random Forest, KNN, and XGBoost)
+            to predict loan applicant creditworthiness, helping credit officers and financial
+            analysts make faster, data-driven approval decisions.
+        </p>
+        <ul class="features">
+            <li>Instant approval predictions</li>
+            <li>Trained on real-world applicant data</li>
+            <li>Powered by XGBoost, the best-performing model</li>
+        </ul>
+        <div class="submit-row">
+            <a class="btn" href="{{ url_for('predict_form') }}">Check Loan Eligibility</a>
+        </div>
+    </div>
+</body>
+</html>
